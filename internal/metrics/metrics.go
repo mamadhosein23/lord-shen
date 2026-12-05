@@ -11,14 +11,6 @@ import (
 	"strings"
 	"time"
 
-type ErrorDetail struct {
-	Type     string `json:"type"`
-	Title    string `json:"title"`
-	Status   int    `json:"status"`
-	Detail   string `json:"detail"`
-	Instance string `json:"instance"`
-}
-
 // KeyExtractor defines how to derive the rate limit key from an HTTP request.
 type KeyExtractor func(r *http.Request) string
 
