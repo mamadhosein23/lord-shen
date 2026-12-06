@@ -15,16 +15,6 @@ type LimiterBackend interface {
 	Allow(ctx context.Context, key string, capacity int64, ratePerSecond float64) (bool, int64, time.Duration, error)
 }
 
-type RateLimitConfig struct {
-	Capacity      int64
-	RatePerSecond float64
-	KeyExtractor  func(r *http.Request) string
-
-	// Optional:
-	Timeout time.Duration // timeout for limiter backend call (e.g. Redis)
-	KeyPrefix string      // e.g. "rl:http:" (optional)
-}
-
 func RateLimit(limiter LimiterBackend, cfg RateLimitConfig) func(http.Handler) http.Handler {
 	if cfg.KeyExtractor == nil {
 		cfg.KeyExtractor = defaultClientIPExtractor
