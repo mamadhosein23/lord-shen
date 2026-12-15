@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-// KeyExtractor defines how to derive the rate limit key from an HTTP request.
+
 type KeyExtractor func(r *http.Request) string
 
 // IPKeyExtractor extracts client IP address.
