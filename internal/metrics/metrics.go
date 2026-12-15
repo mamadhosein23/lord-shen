@@ -14,7 +14,7 @@ import (
 
 type KeyExtractor func(r *http.Request) string
 
-// IPKeyExtractor extracts client IP address.
+
 // Note: Trust proxy headers only if your deployment guarantees they are set by a trusted proxy/CDN.
 // Otherwise, prefer RemoteAddr or validate known proxy ranges.
 func IPKeyExtractor(r *http.Request) string {
