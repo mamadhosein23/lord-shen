@@ -10,7 +10,6 @@ import (
 	"time"
 )
 
-// Config - Final and Immutable application configuration
 type Config struct {
 	Addr            string
 	RedisAddr       string
@@ -25,8 +24,7 @@ type options struct {
 }
 
 type Option func(*options)
-
-// WithPrefix allows environment variables to be read with a specific prefix (e.g., "APP_")
+(e.g., "APP_")
 func WithPrefix(prefix string) Option {
 	return func(o *options) {
 		o.prefix = prefix
